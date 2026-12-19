@@ -1,0 +1,25 @@
+{
+  "name": "PIXEL GUILD 32-BIT — RPG Mobile Quest App",
+  "short_name": "PixelGuild32",
+  "description": "แอปพลิเคชันกิลด์ RPG 32-Bit สำหรับมือถือ สร้างตัวละคร ชวนเพื่อนเข้ากิลด์ และลุยเควสต์พร้อม Google Maps & Google Calendar",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a142d",
+  "theme_color": "#261d42",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "assets/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

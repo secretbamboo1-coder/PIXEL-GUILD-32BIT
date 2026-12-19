@@ -1,0 +1,254 @@
+{
+    "quests":  [
+                   {
+                       "calendarLink":  "",
+                       "assistAwardedTo":  "u_demo_mina",
+                       "assigneeId":  "u_demo_hero",
+                       "guildId":  "g_starter",
+                       "creatorId":  "u_demo_mina",
+                       "dueDate":  "2026-12-07",
+                       "assistXpAwarded":  2,
+                       "title":  "ซื้อกาแฟและขนมเข้าออฟฟิศตอนเช้า",
+                       "completedAt":  1796715854388,
+                       "dueTime":  "10:00",
+                       "createdAt":  1796642192294,
+                       "description":  "สั่งอเมริกาโน่เย็น 2 แก้ว และครัวซองต์สำหรับประชุมทีม",
+                       "id":  "q_seed_1",
+                       "calendarSynced":  false,
+                       "location":  null,
+                       "status":  "done",
+                       "xp":  10
+                   },
+                   {
+                       "calendarLink":  "",
+                       "assistAwardedTo":  null,
+                       "assigneeId":  "u_demo_hero",
+                       "guildId":  "g_starter",
+                       "creatorId":  "u_demo_hero",
+                       "dueDate":  "2026-12-07",
+                       "assistXpAwarded":  0,
+                       "title":  "สรุปแผนงานประจำสัปดาห์ของตัวเอง",
+                       "completedAt":  1796715852662,
+                       "dueTime":  "14:30",
+                       "createdAt":  1796643992294,
+                       "description":  "เควสต์ที่สร้างให้ตัวเอง (ทำเสร็จได้ +10 XP ไม่ได้รับโบนัส +2 XP เพิ่ม)",
+                       "id":  "q_seed_2",
+                       "calendarSynced":  false,
+                       "location":  null,
+                       "status":  "done",
+                       "xp":  10
+                   }
+               ],
+    "version":  1,
+    "guilds":  [
+                   {
+                       "id":  "g_starter",
+                       "createdAt":  1796386592294,
+                       "totalXp":  5,
+                       "icon":  "shield",
+                       "level":  1,
+                       "ownerId":  "u_demo_hero",
+                       "name":  "HERMES",
+                       "announcement":  "ยินดีต้อนรับสู่กิลด์ 32-Bit! ชวนเพื่อนเข้ากิลด์และลุยเควสต์รับ +10 XP / โบนัสผู้ช่วย +2 XP!",
+                       "code":  "GLD-32BT",
+                       "memberIds":  [
+                                         "u_demo_hero",
+                                         "u_demo_mina",
+                                         "u_demo_kong"
+                                     ],
+                       "xp":  5
+                   }
+               ],
+    "users":  [
+                  {
+                      "id":  "u_demo_hero",
+                      "createdAt":  1796386592294,
+                      "name":  "อเล็กซ์ นักผจญภัย",
+                      "xp":  0,
+                      "quote":  "วันนี้พร้อมลุยเควสต์กับเพื่อนในกิลด์!",
+                      "provider":  "demo",
+                      "questsCompleted":  5,
+                      "level":  3,
+                      "totalXp":  50,
+                      "password":  "demo",
+                      "activeGuildId":  "g_starter",
+                      "appearance":  {
+                                         "outfitColor":  "#ff6b8b",
+                                         "outfitStyle":  "cloak",
+                                         "accessory":  "crown",
+                                         "skin":  "#ffd7ba",
+                                         "hairColor":  "#3b2d52",
+                                         "eyeColor":  "#4c3a7a",
+                                         "hairStyle":  "spiky"
+                                     },
+                      "status":  "happy",
+                      "nickname":  "อเล็กซ์",
+                      "assistsCount":  1,
+                      "email":  "hero@pixelguild.app",
+                      "rpgClass":  "Adventurer"
+                  },
+                  {
+                      "id":  "u_demo_mina",
+                      "createdAt":  1796472992294,
+                      "name":  "มีนา โครโน่",
+                      "xp":  14,
+                      "quote":  "ลงตารางใน Google Calendar ไว้ให้ครบแล้วนะ!",
+                      "provider":  "demo",
+                      "questsCompleted":  5,
+                      "level":  3,
+                      "totalXp":  64,
+                      "password":  "demo",
+                      "activeGuildId":  "g_starter",
+                      "appearance":  {
+                                         "outfitColor":  "#6c5ce7",
+                                         "outfitStyle":  "blazer",
+                                         "accessory":  "hairclip",
+                                         "skin":  "#ffe0c8",
+                                         "hairColor":  "#7b435b",
+                                         "eyeColor":  "#2d6a9f",
+                                         "hairStyle":  "long"
+                                     },
+                      "status":  "quest",
+                      "nickname":  "มีนา",
+                      "assistsCount":  7,
+                      "email":  "mina@pixelguild.app",
+                      "rpgClass":  "Chronomancer"
+                  },
+                  {
+                      "id":  "u_demo_kong",
+                      "createdAt":  1796472992294,
+                      "name":  "ก้อง วิศวะ",
+                      "xp":  4,
+                      "quote":  "กาแฟพร้อม โค้ดพร้อม ลุยเลย!",
+                      "provider":  "demo",
+                      "questsCompleted":  2,
+                      "level":  2,
+                      "totalXp":  24,
+                      "password":  "demo",
+                      "activeGuildId":  "g_starter",
+                      "appearance":  {
+                                         "outfitColor":  "#2ec4b6",
+                                         "outfitStyle":  "hoodie",
+                                         "accessory":  "headset",
+                                         "skin":  "#f4c7a1",
+                                         "hairColor":  "#25293a",
+                                         "eyeColor":  "#2a5c5a",
+                                         "hairStyle":  "parted"
+                                     },
+                      "status":  "break",
+                      "nickname":  "ก้อง",
+                      "assistsCount":  2,
+                      "email":  "kong@pixelguild.app",
+                      "rpgClass":  "Engineer"
+                  },
+                  {
+                      "id":  "u_demo_fah",
+                      "createdAt":  1796559392294,
+                      "name":  "ฟ้า สตาร์ไลท์",
+                      "xp":  10,
+                      "quote":  "รอเพื่อนชวนเข้ากิลด์อยู่น้า ✨",
+                      "provider":  "demo",
+                      "questsCompleted":  1,
+                      "level":  1,
+                      "totalXp":  10,
+                      "password":  "demo",
+                      "activeGuildId":  null,
+                      "appearance":  {
+                                         "outfitColor":  "#a78bfa",
+                                         "outfitStyle":  "sweater",
+                                         "accessory":  "wizard_hat",
+                                         "skin":  "#ffe3cc",
+                                         "hairColor":  "#9b5de5",
+                                         "eyeColor":  "#7238a8",
+                                         "hairStyle":  "twintails"
+                                     },
+                      "status":  "idle",
+                      "nickname":  "ฟ้า",
+                      "assistsCount":  0,
+                      "email":  "fah@pixelguild.app",
+                      "rpgClass":  "Seer"
+                  },
+                  {
+                      "id":  "u_demo_ton",
+                      "createdAt":  1796602592294,
+                      "name":  "ต้น ฮีลเลอร์",
+                      "xp":  0,
+                      "quote":  "สายซัพพอร์ตพร้อมช่วยเพื่อนทำเควสต์!",
+                      "provider":  "demo",
+                      "questsCompleted":  0,
+                      "level":  1,
+                      "totalXp":  0,
+                      "password":  "demo",
+                      "activeGuildId":  null,
+                      "appearance":  {
+                                         "outfitColor":  "#52c47c",
+                                         "outfitStyle":  "overalls",
+                                         "accessory":  "sprout",
+                                         "skin":  "#f2c6a0",
+                                         "hairColor":  "#4e6e58",
+                                         "eyeColor":  "#2f7d4d",
+                                         "hairStyle":  "curly"
+                                     },
+                      "status":  "idle",
+                      "nickname":  "ต้น",
+                      "assistsCount":  0,
+                      "email":  "ton@pixelguild.app",
+                      "rpgClass":  "Cleric"
+                  }
+              ],
+    "invites":  [
+
+                ],
+    "logs":  [
+                 {
+                     "id":  "log_1796715854393_e5771",
+                     "actorName":  "มีนา",
+                     "time":  "14:44",
+                     "actorId":  "u_demo_mina",
+                     "guildId":  "g_starter",
+                     "type":  "assist_bonus",
+                     "xpDelta":  2,
+                     "message":  "🤝 โบนัสช่วยทำภารกิจ! มีนา ได้รับ +2 XP จากเควสต์ที่มอบให้ อเล็กซ์"
+                 },
+                 {
+                     "id":  "log_1796715854389_700f7",
+                     "actorName":  "อเล็กซ์",
+                     "time":  "14:44",
+                     "actorId":  "u_demo_hero",
+                     "guildId":  "g_starter",
+                     "type":  "quest_done",
+                     "xpDelta":  10,
+                     "message":  "✅ ทำเควสต์ \"ซื้อกาแฟและขนมเข้าออฟฟิศตอนเช้า\" สำเร็จ! รับทันที +10 XP • 🏰 กิลด์ +1 XP"
+                 },
+                 {
+                     "actorId":  "u_demo_hero",
+                     "id":  "log_1796715852712_fd990",
+                     "type":  "quest_done",
+                     "xpDelta":  10,
+                     "actorName":  "อเล็กซ์",
+                     "time":  "14:44",
+                     "guildId":  "g_starter",
+                     "message":  "✅ ทำเควสต์ \"สรุปแผนงานประจำสัปดาห์ของตัวเอง\" สำเร็จ! รับทันที +10 XP • 🏰 กิลด์ +1 XP"
+                 },
+                 {
+                     "actorId":  "u_demo_hero",
+                     "id":  "log_1796645883551_af682",
+                     "type":  "guild",
+                     "xpDelta":  0,
+                     "actorName":  "อเล็กซ์",
+                     "time":  "19:18",
+                     "guildId":  "g_starter",
+                     "message":  "✏️ เปลี่ยนชื่อกิลด์เป็น \"HERMES\""
+                 },
+                 {
+                     "actorId":  "u_demo_mina",
+                     "id":  "log_seed_1",
+                     "type":  "quest_create",
+                     "xpDelta":  0,
+                     "actorName":  "มีนา",
+                     "time":  "09:15",
+                     "guildId":  "g_starter",
+                     "message":  "📜 มอบหมายเควสต์ \"ซื้อกาแฟและขนมเข้าออฟฟิศตอนเช้า\" ให้ อเล็กซ์ (+10 XP / ผู้สร้างได้ +2 XP เมื่อเสร็จ)"
+                 }
+             ]
+}

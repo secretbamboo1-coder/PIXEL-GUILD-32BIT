@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#261d42" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PixelGuild32" />
+  <title>PIXEL GUILD 32-BIT — Mobile RPG Guild &amp; Quest App</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon-192.svg" />
+  <link rel="apple-touch-icon" href="assets/icon-192.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-pixel-grid" aria-hidden="true"></div>
+
+  <!-- ===================================================================
+       1. AUTHENTICATION / ONBOARDING VIEW (Mobile Full-Screen)
+       =================================================================== -->
+  <div id="authView" class="mobile-frame auth-screen hidden">
+    <div class="auth-card panel-32">
+      <div class="auth-hero">
+        <div class="auth-crest-wrap">
+          <canvas id="authMascotCanvas" width="128" height="128" aria-label="32-Bit Hero Preview"></canvas>
+        </div>
+        <div class="auth-badge-row">
+          <span class="badge-32 badge-gold">32-BIT RPG</span>
+          <span class="badge-32 badge-mint">MOBILE APP</span>
+        </div>
+        <h1 class="auth-title">PIXEL GUILD 32</h1>
+        <p class="auth-subtitle">สร้างตัวละคร ชวนเพื่อนเข้ากิลด์ และลุยเควสต์เก็บ EXP ไปด้วยกัน</p>
+      </div>
+
+      <!-- Google Sign-In Primary Button -->
+      <button id="btnGoogleLogin" class="btn-32 btn-google full-width" type="button">
+        <span class="google-g-icon" aria-hidden="true">G</span>
+        <span>เข้าสู่ระบบ / สมัครด้วย Google</span>
+      </button>
+
+      <div class="auth-divider"><span>หรือใช้บัญชีอีเมล</span></div>
+
+      <!-- Auth Mode Tabs -->
+      <div class="seg-tabs" role="tablist">
+        <button id="tabAuthLogin" class="seg-btn active" type="button" data-auth-tab="login">เข้าสู่ระบบ</button>
+        <button id="tabAuthRegister" class="seg-btn" type="button" data-auth-tab="register">สร้างแอคเค้าท์ใหม่</button>
+      </div>
+
+      <!-- Email Login Form -->
+      <form id="loginForm" class="auth-form">
+        <div class="field-32">
+          <label for="loginEmail">อีเมล</label>
+          <input id="loginEmail" type="email" placeholder="example@gmail.com" required autocomplete="email" />
+        </div>
+        <div class="field-32">
+          <label for="loginPassword">รหัสผ่าน</label>
+          <input id="loginPassword" type="password" placeholder="กรอกรหัสผ่าน" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn-32 btn-primary full-width">⚔️ เข้าสู่กิลด์</button>
+      </form>
+
+      <!-- Register Account Form -->
+      <form id="registerForm" class="auth-form hidden">
+        <div class="field-row-2">
+          <div class="field-32">
+            <label for="regName">ชื่อ-นามสกุล *</label>
+            <input id="regName" type="text" placeholder="เช่น น้องมายด์" required maxlength="40" />
+          </div>
+          <div class="field-32">
+            <label for="regNickname">ชื่อเล่นในกิลด์ *</label>
+            <input id="regNickname" type="text" placeholder="เช่น มายด์" required maxlength="16" />
+          </div>
+        </div>
+        <div class="field-32">
+          <label for="regEmail">อีเมล *</label>
+          <input id="regEmail" type="email" placeholder="you@gmail.com" required autocomplete="email" />
+        </div>
+        <div class="field-32">
+          <label for="regPassword">ตั้งรหัสผ่าน *</label>
+          <input id="regPassword" type="password" placeholder="อย่างน้อย 4 ตัวอักษร" required minlength="4" />
+        </div>
+        <button type="submit" class="btn-32 btn-emerald full-width">✨ สร้างแอคเค้าท์และออกแบบตัวละคร</button>
+      </form>
+
+      <!-- Instant Demo Entry -->
+      <div class="demo-box">
+        <p class="demo-hint">อยากลองเล่นทันที (ทดสอบชวนเพื่อน + ทำเควสต์ +10/+2 XP)?</p>
+        <button id="btnDemoLogin" class="btn-32 btn-secondary full-width" type="button">
+          🎮 เข้าใช้งานโหมดทดลอง (บัญชี: อเล็กซ์)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       2. MAIN MOBILE APP SHELL (32-Bit RPG Companion)
+       =================================================================== -->
+  <div id="appView" class="mobile-frame app-container hidden">
+    <!-- Top 32-Bit HUD Bar -->
+    <header class="top-hud panel-32">
+      <div class="hud-left" id="hudGuildTap" title="แตะเพื่อจัดการกิลด์">
+        <div class="hud-crest-box">
+          <canvas id="hudCrestCanvas" width="38" height="38"></canvas>
+        </div>
+        <div class="hud-guild-meta">
+          <div class="hud-guild-name-row">
+            <h1 id="hudGuildName" class="hud-guild-name">ยังไม่ได้เข้ากิลด์</h1>
+            <span id="hudGuildLevel" class="badge-32 badge-tiny">LV.1</span>
+          </div>
+          <div class="hud-guild-sub">
+            <span id="hudGuildCode" class="code-pill">สร้างกิลด์เลย</span>
+            <span id="hudMemberCount" class="muted-tiny">0 สมาชิก</span>
+          </div>
+          <div id="hudGuildXpRow" class="hud-xp-row">
+            <div class="bar-32 hud-xp-bar"><div id="hudGuildXpFill" class="bar-32-fill bar-guild-grad" style="width:0%"></div></div>
+            <span id="hudGuildXpText" class="hud-xp-label">0/10 XP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btnInviteBell" class="icon-btn-32" type="button" title="คำเชิญเข้ากิลด์">
+          <span>✉️</span>
+          <span id="inviteBellBadge" class="notif-dot hidden">0</span>
+        </button>
+        <button id="btnToggleTheme" class="icon-btn-32" type="button" title="สลับกลางวัน/กลางคืน">
+          <span id="themeBtnIcon">☀️</span>
+        </button>
+        <button id="btnToggleSfx" class="icon-btn-32" type="button" title="เปิด/ปิดเสียง 32-Bit">
+          <span id="sfxBtnIcon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Tab Content Area -->
+    <main class="main-scroll" id="mainScroll">
+      <!-- ================= TAB 1: GUILD HALL ================= -->
+      <section id="tab-guild" class="tab-pane active" aria-label="หน้าแรกกิลด์ 32-Bit">
+        <!-- 1. MY 32-BIT HERO CARD (Always First!) -->
+        <div id="myHeroCard" class="panel-32 my-hero-card">
+          <div class="my-hero-top">
+            <div class="my-hero-stage">
+              <canvas id="homeMyHeroCanvas" width="128" height="128" aria-label="ตัวละคร 32-Bit ของฉัน"></canvas>
+              <span id="homeHeroLv" class="badge-32 badge-gold my-hero-lv">LV.1</span>
+            </div>
+            <div class="my-hero-info">
+              <div class="my-hero-badges">
+                <span class="badge-32 rank-novice" id="homeHeroRank">🌱 Novice</span>
+                <span class="badge-32 badge-lavender" id="homeHeroClass">⚔️ Adventurer</span>
+                <span class="status-pill-32" id="homeHeroStatus">🔥 พร้อมลุย</span>
+              </div>
+              <h2 id="homeHeroName" class="my-hero-name">นักผจญภัย</h2>
+              <p id="homeHeroQuote" class="my-hero-quote">"พร้อมลุยทุกเควสต์วันนี้!"</p>
+              <div class="my-hero-xp-wrap">
+                <div class="xp-bar-labels" style="margin-bottom:3px;font-size:0.74rem;">
+                  <span>✨ EXP</span>
+                  <strong id="homeHeroXpText">0 / 20 XP</strong>
+                </div>
+                <div class="bar-32"><div id="homeHeroXpFill" class="bar-32-fill bar-xp-grad" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="my-hero-actions">
+            <button id="btnHomeEditAvatar" class="mini-pill-btn" type="button">🎨 แต่งตัวละคร</button>
+            <button id="btnHomeQuickQuest" class="mini-pill-btn btn-accent-pill" type="button">＋ เพิ่มเควสต์</button>
+          </div>
+        </div>
+
+        <!-- Empty Guild Onboarding Card (shown if user has no guild yet) -->
+        <div id="noGuildCard" class="panel-32 empty-guild-card hidden">
+          <div class="empty-guild-emoji">🏰</div>
+          <h2>เริ่มต้นกิลด์ของคุณเอง!</h2>
+          <p>ตั้งชื่อกิลด์เองได้ตามใจชอบ หรือใส่รหัสเชิญเพื่อเข้าร่วมกิลด์ของเพื่อน</p>
+          <form id="quickCreateGuildForm" class="stack-form">
+            <div class="field-32">
+              <label for="quickGuildName">ตั้งชื่อกิลด์ของคุณ</label>
+              <input id="quickGuildName" type="text" placeholder="เช่น กิลด์สายลุย 32-Bit" maxlength="36" required />
+            </div>
+            <button type="submit" class="btn-32 btn-primary full-width">🏰 ก่อตั้งกิลด์นี้เลย</button>
+          </form>
+          <div class="auth-divider"><span>หรือเข้าร่วมด้วยรหัสเชิญ</span></div>
+          <form id="quickJoinGuildForm" class="inline-form">
+            <input id="quickJoinCode" type="text" placeholder="รหัสเช่น GLD-32BT" maxlength="12" required />
+            <button type="submit" class="btn-32 btn-emerald">เข้าร่วม</button>
+          </form>
+        </div>
+
+        <!-- Active Guild Content -->
+        <div id="activeGuildContent" class="active-guild-stack">
+          <!-- 2. EVERYONE'S DAILY QUESTS BOARD -->
+          <div class="panel-32 daily-quests-home">
+            <div class="block-head">
+              <h2 class="block-title">📜 DAILY QUEST (ทุกคนในกิลด์)</h2>
+              <span id="homeQuestSummary" class="badge-32 badge-mint">0/0 สำเร็จ</span>
+            </div>
+            <div id="homeDailyQuestList" class="home-quest-list"></div>
+          </div>
+
+          <!-- 3. Live 32-Bit Guild Hall Stage -->
+          <div class="panel-32 stage-card">
+            <div class="stage-head">
+              <span id="guildHallTitle" class="stage-title">🏰 GUILD HALL</span>
+              <span class="stage-hint">แตะตัวละครเพื่อดูข้อมูล</span>
+            </div>
+            <div class="stage-canvas-wrap">
+              <canvas id="guildHallCanvas" width="768" height="432"></canvas>
+            </div>
+            <div class="guild-xp-strip">
+              <div class="guild-xp-head">
+                <span>🏰 กิลด์เลเวล <strong id="guildLevelBadge" class="badge-32 badge-gold">LV.1</strong></span>
+                <span id="guildXpText" class="muted-tiny"><strong>0 / 10 XP</strong> (+1 XP ต่อเควสต์)</span>
+              </div>
+              <div class="bar-32"><div id="guildXpFill" class="bar-32-fill bar-guild-grad" style="width:0%"></div></div>
+            </div>
+            <div class="guild-announcement-strip">
+              <span class="notice-tag">📢</span>
+              <p id="guildAnnouncementText" class="notice-text">ยินดีต้อนรับสู่กิลด์ 32-Bit!</p>
+              <button id="btnQuickEditGuild" class="mini-pill-btn" type="button" title="ตั้งค่ากิลด์">⚙️ ตั้งค่ากิลด์</button>
+            </div>
+          </div>
+
+          <!-- Guild KPI Strip -->
+          <div class="kpi-strip-4">
+            <div class="kpi-tile panel-32 tile-lavender">
+              <span class="kpi-t-label">สมาชิกกิลด์</span>
+              <strong id="statMembers" class="kpi-t-val">0</strong>
+            </div>
+            <div class="kpi-tile panel-32 tile-peach">
+              <span class="kpi-t-label">เควสต์เปิดอยู่</span>
+              <strong id="statOpenQuests" class="kpi-t-val">0</strong>
+            </div>
+            <div class="kpi-tile panel-32 tile-mint">
+              <span class="kpi-t-label">สำเร็จแล้ว</span>
+              <strong id="statDoneQuests" class="kpi-t-val">0</strong>
+            </div>
+            <div class="kpi-tile panel-32 tile-amber">
+              <span class="kpi-t-label">XP รวมกิลด์</span>
+              <strong id="statGuildXp" class="kpi-t-val">0</strong>
+            </div>
+          </div>
+
+          <!-- 4. All Guild Members Roster -->
+          <div class="section-block">
+            <div class="block-head">
+              <h2 class="block-title">⚔️ สมาชิกทั้งหมดในกิลด์ (<span id="rosterCount">0</span>)</h2>
+              <button id="btnGoInvite" class="mini-pill-btn btn-accent-pill" type="button">＋ ชวนเพื่อน</button>
+            </div>
+            <div id="guildMembersList" class="member-grid"></div>
+          </div>
+
+          <!-- 5. Guild Activity Log -->
+          <div class="section-block log-section-block">
+            <div class="block-head">
+              <h2 class="block-title">📜 บันทึกกิจกรรมกิลด์</h2>
+            </div>
+            <ul id="guildLogsList" class="log-list panel-32"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: QUEST BOARD ================= -->
+      <section id="tab-quests" class="tab-pane" aria-label="กระดานเควสต์">
+        <div class="panel-32 xp-rule-banner">
+          <div class="rule-pill">⭐ ทุกเควสต์ = <strong>+10 XP คงที่</strong> • 🏰 กิลด์ได้ <strong>+1 XP</strong></div>
+          <div class="rule-pill rule-assist">🤝 มอบให้เพื่อน → ผู้สร้างได้ <strong>+2 XP</strong> เมื่อเสร็จ (สร้างเองไม่ได้เพิ่ม)</div>
+        </div>
+
+        <!-- Quest Filter Chips -->
+        <div class="chip-scroll" id="questFilterBar">
+          <button class="chip-btn active" data-qfilter="open" type="button">⚔️ กำลังทำ</button>
+          <button class="chip-btn" data-qfilter="mine" type="button">🎯 เควสต์ของฉัน</button>
+          <button class="chip-btn" data-qfilter="assigned" type="button">🤝 ที่ฉันมอบให้เพื่อน</button>
+          <button class="chip-btn" data-qfilter="done" type="button">✅ เสร็จแล้ว</button>
+        </div>
+
+        <div id="questListContainer" class="quest-cards-stack"></div>
+
+        <div id="emptyQuestsBox" class="panel-32 empty-box hidden">
+          <div class="empty-icon">📜</div>
+          <h3>ยังไม่มีเควสต์ในหมวดนี้</h3>
+          <p>กดปุ่ม "＋ สร้างเควสต์" ด้านล่างเพื่อมอบหมายภารกิจให้ตัวเองหรือเพื่อนในกิลด์ได้เลย!</p>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: FRIEND INVITES ONLY ================= -->
+      <section id="tab-social" class="tab-pane" aria-label="ชวนเพื่อนเข้ากิลด์">
+        <!-- Incoming Invitations -->
+        <div id="incomingInvitesSection" class="section-block hidden">
+          <div class="block-head">
+            <h2 class="block-title">📬 คำเชิญเข้ากิลด์ที่รอคุณตอบรับ</h2>
+          </div>
+          <div id="incomingInvitesList" class="stack-gap"></div>
+        </div>
+
+        <!-- Invite Registered Friends -->
+        <div id="inviteFriendsCard" class="panel-32 card-pad">
+          <div class="card-title-row">
+            <h2 class="block-title">✉️ ชวนเพื่อนที่สมัครแล้วเข้ากิลด์</h2>
+            <button id="btnCopyInviteTabCode" class="mini-pill-btn" type="button">📋 คัดลอกรหัส</button>
+          </div>
+          <p class="card-desc">ค้นหาเพื่อนจากอีเมลหรือชื่อเล่นที่สมัครไว้ในแอป แล้วกดเชิญเข้ากิลด์ได้ทันที</p>
+          <form id="inviteBySearchForm" class="inline-form" style="margin-bottom: 12px;">
+            <input id="friendSearchInput" type="text" placeholder="ค้นหาชื่อเล่น หรือ อีเมลเพื่อน..." autocomplete="off" />
+            <button type="submit" class="btn-32 btn-emerald">ส่งคำเชิญ</button>
+          </form>
+
+          <div class="mini-label">รายชื่อเพื่อนที่สมัครในแอปแล้ว (ยังไม่ได้อยู่ในกิลด์นี้)</div>
+          <div id="registeredFriendsList" class="friends-list"></div>
+        </div>
+
+        <!-- Join Another Guild by Code -->
+        <div class="panel-32 card-pad">
+          <h2 class="block-title">🎟️ ย้ายไปเข้าร่วมกิลด์ของเพื่อนด้วยรหัส</h2>
+          <p class="card-desc">1 บัญชีอยู่ได้เพียง 1 กิลด์เท่านั้น หากเข้าร่วมกิลด์อื่น ระบบจะย้ายออกจากกิลด์เดิมให้อัตโนมัติ</p>
+          <form id="joinCodeForm" class="inline-form">
+            <input id="joinCodeInput" type="text" placeholder="ใส่รหัสกิลด์ เช่น GLD-32BT" maxlength="12" required />
+            <button type="submit" class="btn-32 btn-secondary">เข้าร่วม</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: 32-BIT CHARACTER CREATOR ================= -->
+      <section id="tab-avatar" class="tab-pane" aria-label="ออกแบบตัวละคร 32-Bit">
+        <form id="avatarEditorForm" class="stack-gap">
+          <!-- Live 32-Bit Preview Stage -->
+          <div class="panel-32 avatar-stage-card">
+            <div class="avatar-stage-canvas-wrap">
+              <div class="stage-sparkles" aria-hidden="true">✦ ✧ ✦</div>
+              <canvas id="avatarEditorCanvas" width="192" height="192"></canvas>
+            </div>
+
+            <div class="pose-bar" id="avatarPoseBar">
+              <button class="pose-chip active" data-pose="idle" type="button">ยืนชิล</button>
+              <button class="pose-chip" data-pose="quest" type="button">ลุยเควสต์</button>
+              <button class="pose-chip" data-pose="happy" type="button">ดีใจ</button>
+              <button class="pose-chip" data-pose="coffee" type="button">จิบกาแฟ</button>
+            </div>
+
+            <button id="btnRandomizeAvatar" class="btn-32 btn-secondary full-width" type="button">
+              🎲 สุ่มลุค 32-Bit สุดน่ารัก
+            </button>
+          </div>
+
+          <!-- Wardrobe Controls -->
+          <div class="panel-32 card-pad">
+            <h2 class="block-title">👗 เสื้อผ้า &amp; การแต่งกาย 32-Bit</h2>
+            <div class="field-row-2">
+              <div class="field-32">
+                <label for="avHairStyle">ทรงผม</label>
+                <select id="avHairStyle" class="select-32">
+                  <option value="bob">ผมบ๊อบน่ารัก</option>
+                  <option value="spiky">ผมตั้งเท่ๆ</option>
+                  <option value="twintails">แกละสองข้าง</option>
+                  <option value="long">ผมยาวสลวย</option>
+                  <option value="curly">ผมหยิกฟู</option>
+                  <option value="bun">มัดจุกดังโงะ</option>
+                  <option value="parted">แสกข้างเรียบหรู</option>
+                  <option value="ponytail">หางม้า</option>
+                </select>
+              </div>
+              <div class="field-32">
+                <label for="avOutfitStyle">สไตล์ชุด</label>
+                <select id="avOutfitStyle" class="select-32">
+                  <option value="hoodie">เสื้อฮู้ด</option>
+                  <option value="cardigan">คาร์ดิแกน</option>
+                  <option value="overalls">เอี๊ยมสุดคิวท์</option>
+                  <option value="blazer">สูททำงาน</option>
+                  <option value="striped">เสื้อลายทาง</option>
+                  <option value="sweater">สเวตเตอร์</option>
+                  <option value="cloak">ผ้าคลุมนักผจญภัย 32B</option>
+                  <option value="armor">เกราะอัศวิน 32B</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-32">
+              <label for="avAccessory">ไอเทมตกแต่ง</label>
+              <select id="avAccessory" class="select-32">
+                <option value="none">ไม่มี</option>
+                <option value="crown">👑 มงกุฎทอง Guild Master</option>
+                <option value="wizard_hat">🧙 หมวกจอมเวท / นักพยากรณ์</option>
+                <option value="halo">😇 วงแหวนแสง Cleric</option>
+                <option value="hood">🥷 ฮู้ดนักสืบ Rogue</option>
+                <option value="glasses">👓 แว่นตากลม</option>
+                <option value="cat_headphones">🎧 หูฟังหูแมว</option>
+                <option value="beanie">🧢 หมวกไหมพรม</option>
+                <option value="beret">🎨 หมวกเบเร่ต์ศิลปิน</option>
+                <option value="hairclip">⭐ กิ๊บดาว</option>
+                <option value="headset">🎙️ เฮดเซ็ต Engineer</option>
+                <option value="sprout">🌱 ต้นอ่อนบนหัว</option>
+              </select>
+            </div>
+
+            <div class="field-32">
+              <label>โทนสีตัวละคร 32-Bit</label>
+              <div class="color-grid-4">
+                <label class="color-swatch-box">
+                  <span>ผิว</span>
+                  <input id="avSkinColor" type="color" value="#ffd7ba" />
+                </label>
+                <label class="color-swatch-box">
+                  <span>ผม</span>
+                  <input id="avHairColor" type="color" value="#4a314d" />
+                </label>
+                <label class="color-swatch-box">
+                  <span>ชุด</span>
+                  <input id="avOutfitColor" type="color" value="#ff6b8b" />
+                </label>
+                <label class="color-swatch-box">
+                  <span>ตา</span>
+                  <input id="avEyeColor" type="color" value="#4c3a7a" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Character Identity -->
+          <div class="panel-32 card-pad">
+            <h2 class="block-title">🪪 ข้อมูลตัวละครในกิลด์</h2>
+            <div class="field-row-2">
+              <div class="field-32">
+                <label for="avNickname">ชื่อเล่นบนหัวตัวละคร *</label>
+                <input id="avNickname" type="text" required maxlength="16" />
+              </div>
+              <div class="field-32">
+                <label for="avClass">สายอาชีพ RPG</label>
+                <select id="avClass" class="select-32">
+                  <option value="Adventurer">⚔️ Adventurer</option>
+                  <option value="Chronomancer">⏳ Chronomancer</option>
+                  <option value="Engineer">⚙️ Engineer</option>
+                  <option value="Seer">🔮 Seer</option>
+                  <option value="Rogue">🗡️ Rogue</option>
+                  <option value="Cleric">✨ Cleric</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row-2">
+              <div class="field-32">
+                <label for="avStatus">สถานะปัจจุบัน</label>
+                <select id="avStatus" class="select-32">
+                  <option value="idle">🔥 พร้อมรับเควสต์</option>
+                  <option value="quest">⚔️ กำลังทำเควสต์</option>
+                  <option value="break">☕ พักจิบกาแฟ</option>
+                  <option value="happy">🎉 อารมณ์ดีสุดๆ</option>
+                </select>
+              </div>
+              <div class="field-32">
+                <label for="avFullName">ชื่อเต็ม</label>
+                <input id="avFullName" type="text" maxlength="40" />
+              </div>
+            </div>
+            <div class="field-32">
+              <label for="avQuote">คำคม / สเตตัสประจำตัว</label>
+              <input id="avQuote" type="text" placeholder="เช่น พร้อมลุยเควสต์วันนี้!" maxlength="90" />
+            </div>
+
+            <button type="submit" class="btn-32 btn-primary full-width">💾 บันทึกตัวละครเข้าสู่กิลด์</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ================= TAB 5: PROFILE & SETTINGS ================= -->
+      <section id="tab-profile" class="tab-pane" aria-label="โปรไฟล์และการตั้งค่า">
+        <!-- Hero Profile Card -->
+        <div class="panel-32 profile-hero-card">
+          <div class="profile-top">
+            <canvas id="profileAvatarCanvas" width="96" height="96"></canvas>
+            <div class="profile-meta">
+              <div class="profile-badges">
+                <span id="profLevelPill" class="badge-32 badge-gold">LV.1</span>
+                <span id="profRankPill" class="badge-32 rank-novice">🌱 Novice</span>
+                <span id="profProviderPill" class="badge-32 badge-mint">GOOGLE</span>
+              </div>
+              <h2 id="profName">ชื่อผู้ใช้</h2>
+              <p id="profEmail" class="muted-small">user@example.com</p>
+              <p id="profClass" class="prof-class-line">⚔️ Adventurer</p>
+            </div>
+          </div>
+
+          <div class="xp-bar-section">
+            <div class="xp-bar-labels">
+              <span>✨ ประสบการณ์ (XP)</span>
+              <strong id="profXpText">0 / 20 XP</strong>
+            </div>
+            <div class="bar-32"><div id="profXpFill" class="bar-32-fill bar-xp-grad" style="width:0%"></div></div>
+          </div>
+
+          <div class="profile-stats-row">
+            <div class="pstat">
+              <strong id="profQuestsDone">0</strong>
+              <span>เควสต์เสร็จ (+10 XP)</span>
+            </div>
+            <div class="pstat">
+              <strong id="profAssists">0</strong>
+              <span>ช่วยเพื่อน (+2 XP)</span>
+            </div>
+            <div class="pstat">
+              <strong id="profTotalXp">0</strong>
+              <span>XP สะสม</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Account Switcher (For testing multi-user Guild Invites & +2 XP Assist Bonus) -->
+        <div class="panel-32 card-pad">
+          <h2 class="block-title">🔄 สลับบัญชีทดสอบ (Multi-User Preview)</h2>
+          <p class="card-desc">แตะสลับเป็นบัญชีอื่นที่สมัครไว้ เพื่อทดสอบกดรับคำเชิญเข้ากิลด์ หรือกดทำเควสต์ที่เพื่อนมอบหมายให้เสร็จ</p>
+          <div id="accountSwitcherList" class="switcher-grid"></div>
+        </div>
+
+        <!-- Google Integrations Settings (OAuth Client ID + Google Maps API Key) -->
+        <div class="panel-32 card-pad">
+          <h2 class="block-title">⚙️ ตั้งค่า Google API (Sign-In, Maps &amp; Calendar)</h2>
+          <p class="card-desc">
+            ใส่คีย์ของคุณเพื่อใช้งาน Google Sign-In จริง, ปักหมุดบนแผนที่ Google Maps (รองรับ Maps Demo Key ฟรี) และสร้างนัดหมายลง Google Calendar อัตโนมัติ (เก็บไว้เฉพาะบนเครื่องของคุณ)
+          </p>
+          <form id="apiSettingsForm" class="stack-form">
+            <div class="field-32">
+              <label for="cfgGoogleClientId">Google OAuth Client ID (สำหรับ Login + Calendar API)</label>
+              <input id="cfgGoogleClientId" type="text" placeholder="xxxxxxxx.apps.googleusercontent.com" />
+            </div>
+            <div class="field-32">
+              <label for="cfgMapsApiKey">Google Maps API Key (หรือ Maps Demo Key)</label>
+              <input id="cfgMapsApiKey" type="text" placeholder="AIza..." />
+            </div>
+            <div class="field-32">
+              <label for="cfgMapsMapId">Google Maps Map ID (สำหรับ Advanced Markers)</label>
+              <input id="cfgMapsMapId" type="text" value="DEMO_MAP_ID" placeholder="DEMO_MAP_ID" />
+            </div>
+            <button type="submit" class="btn-32 btn-emerald full-width">💾 บันทึกการตั้งค่า Google API</button>
+          </form>
+          <div class="api-status-strip">
+            <span id="backendModeLabel" class="muted-tiny">โหมดฐานข้อมูล: กำลังเชื่อมต่อ...</span>
+          </div>
+        </div>
+
+        <!-- Google Drive Cloud Backup (Folder: APP / PIXEL-GUILD-32BIT) -->
+        <div class="panel-32 card-pad">
+          <div class="card-title-row">
+            <h2 class="block-title">☁️ แบคอัพข้อมูลบน Google Drive</h2>
+            <a
+              class="mini-pill-btn btn-accent-pill"
+              href="https://drive.google.com/drive/folders/1pur58wj6ERCjTZTXN03-6Dq-E-ykSweQ"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="text-decoration:none"
+            >📂 เปิดโฟลเดอร์ APP</a>
+          </div>
+          <p class="card-desc">
+            ข้อมูลกิลด์ สมาชิก ตัวละคร และเควสต์จะถูกแบคอัพไว้ที่ <strong>Google Drive / APP / PIXEL-GUILD-32BIT</strong> อัตโนมัติทุกครั้งที่มีการอัปเดต
+          </p>
+          <button id="btnBackupDrive" class="btn-32 btn-amber full-width" type="button">
+            ☁️ แบคอัพข้อมูลลง Google Drive ทันที
+          </button>
+        </div>
+
+        <!-- Account Actions -->
+        <div class="panel-32 card-pad stack-gap">
+          <button id="btnResetDemoData" class="btn-32 btn-secondary full-width" type="button">↺ รีเซ็ตข้อมูลตัวอย่างทั้งหมด</button>
+          <button id="btnSignOut" class="btn-32 btn-danger full-width" type="button">🚪 ออกจากระบบ</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Action Button for Creating Quests (visible on Guild & Quests tabs) -->
+    <button id="fabAddQuest" class="fab-32" type="button" aria-label="สร้างเควสต์ใหม่">
+      <span class="fab-plus">＋</span>
+      <span class="fab-text">สร้างเควสต์</span>
+    </button>
+
+    <!-- Fixed Mobile Bottom Navigation Bar (5 Tabs) -->
+    <nav class="bottom-nav panel-32" aria-label="เมนูหลัก">
+      <button class="nav-item active" data-tab="guild" type="button">
+        <span class="nav-ic">🏰</span>
+        <span class="nav-lb">กิลด์</span>
+      </button>
+      <button class="nav-item" data-tab="quests" type="button">
+        <span class="nav-ic">📜</span>
+        <span class="nav-lb">เควสต์</span>
+        <span id="navQuestBadge" class="nav-badge hidden">0</span>
+      </button>
+      <button class="nav-item" data-tab="social" type="button">
+        <span class="nav-ic">✉️</span>
+        <span class="nav-lb">ชวนเพื่อน</span>
+        <span id="navInviteBadge" class="nav-badge hidden">0</span>
+      </button>
+      <button class="nav-item" data-tab="avatar" type="button">
+        <span class="nav-ic">🎨</span>
+        <span class="nav-lb">ตัวละคร</span>
+      </button>
+      <button class="nav-item" data-tab="profile" type="button">
+        <span class="nav-ic">👤</span>
+        <span class="nav-lb">โปรไฟล์</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===================================================================
+       3. CREATE QUEST MODAL (Who / What / Where on Google Maps / When + Calendar)
+       =================================================================== -->
+  <div id="questModal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="questModalTitle">
+    <div class="sheet-window panel-32">
+      <div class="sheet-header">
+        <h2 id="questModalTitle">📜 สร้างเควสต์ใหม่</h2>
+        <button id="closeQuestModal" class="icon-btn-32" type="button" aria-label="ปิด">✕</button>
+      </div>
+
+      <form id="createQuestForm" class="sheet-body stack-form">
+        <!-- Fixed XP Lock Notice -->
+        <div class="fixed-xp-lock">
+          <span>🔒 รางวัลภารกิจคงที่: <strong>+10 XP</strong> (ไม่สามารถปรับแก้เองได้)</span>
+        </div>
+
+        <!-- 1. WHO (ให้ใคร) -->
+        <div class="field-32">
+          <label for="qAssignee">1. ให้ใครทำ (ไม่เลือก = ตัวเอง)</label>
+          <select id="qAssignee" class="select-32"></select>
+          <p id="qAssistHint" class="assist-hint-box">⭐ สร้างให้ตัวเอง: ทำเสร็จรับ +10 XP (ไม่ได้รับโบนัส +2 XP เพิ่ม)</p>
+        </div>
+
+        <!-- 2. WHAT (ทำอะไร) -->
+        <div class="field-32">
+          <label for="qTitle">2. ทำอะไร (ชื่อภารกิจ) *</label>
+          <input id="qTitle" type="text" placeholder="เช่น ส่งเอกสารลูกค้า / นัดประชุมวางแผน" required maxlength="90" />
+        </div>
+        <div class="field-32">
+          <label for="qDesc">รายละเอียดเพิ่มเติม</label>
+          <textarea id="qDesc" rows="2" placeholder="ระบุรายละเอียดเควสต์เพิ่มเติม..." maxlength="300"></textarea>
+        </div>
+
+        <!-- 3. WHERE (ที่ไหน - Google Maps) -->
+        <div class="field-32">
+          <div class="label-row-between">
+            <label for="qLocManualName">3. ที่ไหน (Google Maps)</label>
+            <button id="btnToggleMapPicker" class="mini-pill-btn btn-accent-pill" type="button">🗺️ เปิดแผนที่ Google Maps</button>
+          </div>
+
+          <!-- Selected Place Summary Chip -->
+          <div id="pickedPlaceChip" class="picked-place-chip hidden">
+            <div>
+              <strong id="pickedPlaceName">ชื่อสถานที่</strong>
+              <p id="pickedPlaceAddr" class="muted-tiny"></p>
+            </div>
+            <button id="btnClearPlace" class="mini-pill-btn" type="button">✕</button>
+          </div>
+
+          <!-- Interactive Google Maps Picker Panel -->
+          <div id="mapPickerPanel" class="map-picker-panel hidden">
+            <div id="mapsNoKeyNotice" class="maps-setup-notice hidden">
+              <p>🔑 ยังไม่ได้ใส่ <strong>Google Maps API Key</strong> (สามารถขอรับ <em>Maps Demo Key</em> ฟรีได้ หรือพิมพ์ชื่อสถานที่ / วางลิงก์ Google Maps ด้านล่างได้เลย)</p>
+              <button id="btnGoMapsSettings" class="mini-pill-btn" type="button">⚙️ ไปใส่คีย์ Maps</button>
+            </div>
+            <div id="mapsLiveBox" class="hidden">
+              <div id="placeAutocompleteHost" class="gmp-ac-host"></div>
+              <div class="map-toolbar">
+                <span class="muted-tiny">แตะค้นหาด้านบน หรือแตะจุดบนแผนที่เพื่อปักหมุด</span>
+                <button id="btnUseMyLocation" class="mini-pill-btn" type="button">📍 ตำแหน่งฉัน</button>
+              </div>
+              <div id="questGoogleMap" class="quest-google-map"></div>
+            </div>
+          </div>
+
+          <!-- Manual / Fallback Place Name or Google Maps Link -->
+          <div class="field-row-2" style="margin-top: 6px;">
+            <input id="qLocManualName" type="text" placeholder="ชื่อสถานที่ (เช่น สยาม)" maxlength="80" />
+            <input id="qLocManualUrl" type="url" placeholder="ลิงก์ Google Maps (ถ้ามี)" maxlength="260" />
+          </div>
+        </div>
+
+        <!-- 4. WHEN (เมื่อไหร่ + Google Calendar) -->
+        <div class="field-32">
+          <label>4. เมื่อไหร่ (วันเวลา &amp; Google Calendar)</label>
+          <div class="field-row-2">
+            <input id="qDate" type="date" aria-label="วันที่" />
+            <input id="qTime" type="time" aria-label="เวลา" />
+          </div>
+          <label class="checkbox-32" style="margin-top: 8px;">
+            <input id="qSyncCalendar" type="checkbox" checked />
+            <span>📅 สร้างแจ้งเตือนนัดหมายลง <strong>Google Calendar</strong></span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-32 btn-primary full-width">⚔️ บันทึกและประกาศเควสต์ (+10 XP)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       4. MEMBER CHARACTER SHEET MODAL (Tap character in Guild Hall)
+       =================================================================== -->
+  <div id="memberModal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="memberModalName">
+    <div class="sheet-window panel-32">
+      <div class="sheet-header">
+        <h2 id="memberModalName">CHARACTER SHEET</h2>
+        <button id="closeMemberModal" class="icon-btn-32" type="button" aria-label="ปิด">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="member-sheet-hero">
+          <div class="member-sheet-stage">
+            <canvas id="memberSheetCanvas" width="160" height="160"></canvas>
+          </div>
+          <div class="member-sheet-info">
+            <div class="profile-badges">
+              <span id="msLevel" class="badge-32 badge-gold">LV.1</span>
+              <span id="msRank" class="badge-32 rank-novice">🌱 Novice</span>
+              <span id="msClass" class="badge-32 badge-lavender">Adventurer</span>
+            </div>
+            <h3 id="msFullName">ชื่อสมาชิก</h3>
+            <p id="msClassDesc" class="muted-tiny"></p>
+            <p id="msQuote" class="quote-bubble">"พร้อมลุย!"</p>
+          </div>
+        </div>
+
+        <div class="xp-bar-section" style="margin: 12px 0;">
+          <div class="xp-bar-labels">
+            <span>✨ ค่าประสบการณ์ (XP)</span>
+            <strong id="msXpText">0 / 20 XP</strong>
+          </div>
+          <div class="bar-32"><div id="msXpFill" class="bar-32-fill bar-xp-grad"></div></div>
+        </div>
+
+        <div class="profile-stats-row" style="margin-bottom: 14px;">
+          <div class="pstat">
+            <strong id="msDone">0</strong>
+            <span>เควสต์สำเร็จ</span>
+          </div>
+          <div class="pstat">
+            <strong id="msAssists">0</strong>
+            <span>โบนัสผู้ช่วย</span>
+          </div>
+          <div class="pstat">
+            <strong id="msTotalXp">0</strong>
+            <span>XP สะสม</span>
+          </div>
+        </div>
+
+        <div class="mini-label">📜 เควสต์ที่กำลังทำอยู่</div>
+        <div id="msActiveQuests" class="stack-gap" style="margin-bottom: 14px;"></div>
+
+        <button id="btnAssignToMember" class="btn-32 btn-primary full-width" type="button">
+          📜 มอบหมายเควสต์ให้สมาชิกคนนี้ (+10 XP / คุณได้ +2 XP)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       4B. GUILD SETTINGS MODAL (Stays on Home Tab, separate from Invite Friends!)
+       =================================================================== -->
+  <div id="guildSettingsModal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guildSettingsTitle">
+    <div class="sheet-window panel-32">
+      <div class="sheet-header">
+        <h2 id="guildSettingsTitle">⚙️ ตั้งค่ากิลด์ (หน้าแรก)</h2>
+        <button id="closeGuildSettingsModal" class="icon-btn-32" type="button" aria-label="ปิด">✕</button>
+      </div>
+      <div class="sheet-body stack-form">
+        <div class="card-title-row">
+          <span class="mini-label">รหัสเชิญกิลด์: <strong id="gsGuildCodeLabel">GLD-32BT</strong></span>
+          <button id="btnCopyGuildCode" class="mini-pill-btn" type="button">📋 คัดลอกรหัส</button>
+        </div>
+
+        <form id="renameGuildForm" class="stack-form">
+          <div class="field-32">
+            <label>ไอคอนกิลด์ (32-Bit Crest)</label>
+            <div id="guildIconGrid" class="guild-icon-grid"></div>
+          </div>
+          <div class="field-32">
+            <label for="editGuildNameInput">ชื่อกิลด์ (กำหนดเองได้)</label>
+            <input id="editGuildNameInput" type="text" placeholder="เช่น STARLIGHT 32-BIT" maxlength="36" required />
+          </div>
+          <div class="field-32">
+            <label for="editGuildNoticeInput">ข้อความประกาศกิลด์</label>
+            <textarea id="editGuildNoticeInput" rows="2" placeholder="ประกาศถึงเพื่อนในกิลด์..." maxlength="220"></textarea>
+          </div>
+          <button type="submit" class="btn-32 btn-primary full-width">💾 บันทึกชื่อกิลด์ &amp; ประกาศ</button>
+        </form>
+
+        <!-- Leave Current Guild (1 Guild Only Rule) -->
+        <div class="sub-card-block">
+          <p class="muted-tiny" style="margin-bottom:8px;">⚠️ สามารถอยู่ได้เพียง 1 กิลด์เท่านั้น หากต้องการย้ายไปกิลด์อื่น สามารถกดออกจากกิลด์นี้ได้</p>
+          <button id="btnLeaveGuild" class="btn-32 btn-danger full-width" type="button">🚪 ออกจากกิลด์นี้</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       5. GOOGLE LOGIN QUICK-SETUP / DEMO MODAL (when no Client ID set)
+       =================================================================== -->
+  <div id="googleFallbackModal" class="sheet-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="sheet-window panel-32">
+      <div class="sheet-header">
+        <h2>🔑 เชื่อมต่อ Google Sign-In</h2>
+        <button id="closeGoogleModal" class="icon-btn-32" type="button">✕</button>
+      </div>
+      <div class="sheet-body stack-form">
+        <p class="card-desc">
+          หากคุณมี <strong>Google OAuth Client ID</strong> สามารถวางเพื่อล็อกอิน Google จริง + ซิงค์ Google Calendar API อัตโนมัติ หรือใช้โหมดจำลองบัญชี Google ด้านล่างเพื่อทดสอบระบบทันทีครับ
+        </p>
+
+        <form id="modalClientIdForm" class="stack-form">
+          <div class="field-32">
+            <label for="modalGoogleClientId">Google OAuth Client ID (ถ้ามี)</label>
+            <input id="modalGoogleClientId" type="text" placeholder="xxxx.apps.googleusercontent.com" />
+          </div>
+          <button type="submit" class="btn-32 btn-emerald full-width">🔗 บันทึก Client ID และล็อกอิน Google จริง</button>
+        </form>
+
+        <div class="auth-divider"><span>หรือทดสอบล็อกอินด้วยบัญชี Google จำลอง</span></div>
+
+        <form id="simGoogleForm" class="stack-form">
+          <div class="field-row-2">
+            <div class="field-32">
+              <label for="simGoogleName">ชื่อบัญชี Google</label>
+              <input id="simGoogleName" type="text" placeholder="เช่น สมชาย กิลด์" required />
+            </div>
+            <div class="field-32">
+              <label for="simGoogleEmail">Gmail</label>
+              <input id="simGoogleEmail" type="email" placeholder="somchai@gmail.com" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-32 btn-google full-width">
+            <span class="google-g-icon">G</span>
+            <span>ดำเนินการต่อด้วยบัญชี Google นี้</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/sound32.js"></script>
+  <script src="js/sprites32.js"></script>
+  <script src="js/integrations.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
